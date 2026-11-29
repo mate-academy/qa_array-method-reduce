@@ -31,7 +31,7 @@ describe('reduce', () => {
     expect(callback).toHaveBeenCalledTimes(numbers.length);
   });
 
-  it('should use the first element of the array if initial value is missing', () => {
+  it('should use first element as accumulator', () => {
     const numbers = [1, 2, 3, 4];
     const accValues = [];
     const callback = (acc, curr) => {
