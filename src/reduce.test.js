@@ -17,7 +17,7 @@ describe('reduce', () => {
     expect(sum).toBe(15);
   });
 
-  it('should reduce an array of strings to a single value', () => {
+  it('should reduce strings', () => {
     const strings = ['Hello', ' ', 'World', '!'];
     const result = strings.reduce2((acc, curr) => acc + curr, '');
     expect(result).toBe('Hello World!');
@@ -50,12 +50,15 @@ describe('reduce', () => {
     }).toThrow(TypeError);
   });
 
-  it('should pass accumulator, currentValue, index, and array to the callback', () => {
+  it('should pass callback arguments', () => {
     const numbers = [1, 2, 3];
     const callback = jest.fn((acc, curr, index, array) => acc + curr);
 
     numbers.reduce2(callback, 0);
-    expect(callback).toHaveBeenCalledWith(0, 1, 0, numbers);
-    expect(callback).toHaveBeenNthCalledWith(2, 1, 2, 1, numbers);
+    expect(callback)
+      .toHaveBeenCalledWith(0, 1, 0, numbers);
+
+    expect(callback)
+      .toHaveBeenNthCalledWith(2, 1, 2, 1, numbers);
   });
 });
